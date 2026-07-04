@@ -1,0 +1,34 @@
+# 行研智能体
+
+Vue3 + Python FastAPI 行业研究智能体。接收模糊行研问题，自主多轮 Serper 搜索与网页抓取，DeepSeek 汇总回答。
+
+## 环境要求
+
+- Python 3.11+
+- Node.js 18+
+
+## 后端启动
+
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp ../.env.example ../.env   # 填入真实 API Key
+uvicorn main:app --reload --port 8000
+```
+
+## 前端启动
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+浏览器打开 http://localhost:5173
+
+## Git 练习
+
+见 [docs/git-exercises.md](docs/git-exercises.md)
