@@ -29,6 +29,12 @@ npm run dev
 
 浏览器打开 http://localhost:5173
 
+## 模型切换
+
+- 默认 DeepSeek（需 `DEEPSEEK_API_KEY`）
+- 可选本机 Ollama：设置 `OLLAMA_BASE_URL`（默认 `http://localhost:11434`），并确保 `ollama serve` 已运行
+- 前端输入栏选择模型，偏好保存在浏览器 localStorage
+
 ## Git 练习
 
 见 [docs/git-exercises.md](docs/git-exercises.md)
