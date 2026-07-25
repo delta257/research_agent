@@ -38,7 +38,7 @@ export function useChat() {
     localStorage.setItem("max_rounds", String(clamped));
   }
 
-  async function send(question) {
+  async function send(question, { provider = "deepseek", model = null } = {}) {
     if (!question.trim() || loading.value) return;
 
     messages.value.push({ role: "user", content: question });
@@ -52,39 +52,44 @@ export function useChat() {
     loading.value = true;
 
     try {
-      await sendChat(question, maxRounds.value, (event, data) => {
-        const msg = messages.value[assistantIndex];
+      await sendChat(
+        question,
+        maxRounds.value,
+        (event, data) => {
+          const msg = messages.value[assistantIndex];
 
-        if (event === "round_start") {
-          msg.rounds.push(emptyRound(data.round, data.max_rounds));
-        } else if (event === "action") {
-          const current = msg.rounds[msg.rounds.length - 1];
-          if (!current) return;
-          current.action = data.action;
-          current.query = data.query || "";
-          current.url = data.url || "";
-          current.reasoning = data.reasoning || "";
-        } else if (event === "tool_result") {
-          const current = msg.rounds[msg.rounds.length - 1];
-          if (!current) return;
-          current.success = data.success;
-          if (data.action === "search") {
-            current.items = data.items || [];
-            current.error = data.error || "";
-          } else if (data.action === "fetch") {
-            current.url = data.url || current.url;
-            current.fetchTitle = data.title || "";
-            current.contentLength = data.contentLength || 0;
-            current.error = data.error || "";
+          if (event === "round_start") {
+            msg.rounds.push(emptyRound(data.round, data.max_rounds));
+          } else if (event === "action") {
+            const current = msg.rounds[msg.rounds.length - 1];
+            if (!current) return;
+            current.action = data.action;
+            current.query = data.query || "";
+            current.url = data.url || "";
+            current.reasoning = data.reasoning || "";
+          } else if (event === "tool_result") {
+            const current = msg.rounds[msg.rounds.length - 1];
+            if (!current) return;
+            current.success = data.success;
+            if (data.action === "search") {
+              current.items = data.items || [];
+              current.error = data.error || "";
+            } else if (data.action === "fetch") {
+              current.url = data.url || current.url;
+              current.fetchTitle = data.title || "";
+              current.contentLength = data.contentLength || 0;
+              current.error = data.error || "";
+            }
+          } else if (event === "answer") {
+            msg.report.html += data.content;
+          } else if (event === "error") {
+            msg.report.status = "error";
+            msg.report.html = `<section><p>错误: ${data.message}</p></section>`;
+            msg.report.title = "生成失败";
           }
-        } else if (event === "answer") {
-          msg.report.html += data.content;
-        } else if (event === "error") {
-          msg.report.status = "error";
-          msg.report.html = `<section><p>错误: ${data.message}</p></section>`;
-          msg.report.title = "生成失败";
-        }
-      });
+        },
+        { provider, model },
+      );
 
       const msg = messages.value[assistantIndex];
       msg.roundsCollapsed = true;

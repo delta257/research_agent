@@ -1,8 +1,12 @@
-export async function sendChat(question, maxRounds, onEvent) {
+export async function sendChat(question, maxRounds, onEvent, options = {}) {
+  const { provider = "deepseek", model = null } = options;
+  const body = { question, max_rounds: maxRounds, provider };
+  if (model) body.model = model;
+
   const resp = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, max_rounds: maxRounds }),
+    body: JSON.stringify(body),
   });
 
   if (!resp.ok) {
