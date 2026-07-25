@@ -71,6 +71,8 @@ def run_agent_loop(
     question: str,
     max_rounds: int,
     on_event: EventCallback | None = None,
+    provider: str = "deepseek",
+    model: str | None = None,
 ) -> str:
     """同步版 Agent 循环，返回最终回答文本。on_event 用于 SSE 推送。"""
     if not DEEPSEEK_API_KEY or DEEPSEEK_API_KEY == "your_key_here":
