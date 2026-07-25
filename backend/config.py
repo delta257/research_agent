@@ -12,3 +12,4 @@ SERPER_API_KEY = os.environ.get("SERPER_API_KEY", "")
 MAX_ROUNDS_DEFAULT = int(os.environ.get("MAX_ROUNDS_DEFAULT", "5"))
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEEPSEEK_MODEL = "deepseek-v4-pro"
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
