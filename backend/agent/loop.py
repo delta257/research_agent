@@ -1,9 +1,8 @@
 import json
 from typing import AsyncGenerator, Callable
 
-from openai import OpenAI
-
-from config import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DEEPSEEK_MODEL
+from config import DEEPSEEK_API_KEY
+from llm.provider import get_llm_client, resolve_model
 from agent.schemas import AgentState, HistoryEntry, RoundDecision
 from agent.parser import parse_decision
 from agent.prompts import SYSTEM_PROMPT, build_round_prompt, build_answer_prompt
@@ -75,12 +74,16 @@ def run_agent_loop(
     model: str | None = None,
 ) -> str:
     """同步版 Agent 循环，返回最终回答文本。on_event 用于 SSE 推送。"""
-    if not DEEPSEEK_API_KEY or DEEPSEEK_API_KEY == "your_key_here":
+    resolved = resolve_model(provider, model)
+
+    if provider == "deepseek" and (
+        not DEEPSEEK_API_KEY or DEEPSEEK_API_KEY == "your_key_here"
+    ):
         raise ValueError(
             "未配置 DEEPSEEK_API_KEY。请在项目根目录创建 .env 文件并填入密钥（参考 .env.example）"
         )
 
-    client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_BASE_URL)
+    client, _ = get_llm_client(provider)
     state = AgentState(user_question=question, max_rounds=max_rounds)
 
     def emit(event: str, data: dict):
@@ -94,15 +97,17 @@ def run_agent_loop(
         history_summary = _format_history(state.history)
         user_prompt = build_round_prompt(question, round_num, max_rounds, history_summary)
 
-        response = client.chat.completions.create(
-            model=DEEPSEEK_MODEL,
-            messages=[
+        create_kwargs = {
+            "model": resolved,
+            "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user_prompt},
             ],
-            response_format={"type": "json_object"},
-            extra_body={"thinking": {"type": "enabled"}},
-        )
+            "response_format": {"type": "json_object"},
+        }
+        if provider == "deepseek":
+            create_kwargs["extra_body"] = {"thinking": {"type": "enabled"}}
+        response = client.chat.completions.create(**create_kwargs)
         raw = response.choices[0].message.content or ""
         decision = parse_decision(raw)
 
@@ -136,7 +141,7 @@ def run_agent_loop(
     answer_prompt = build_answer_prompt(question, history_summary)
 
     stream = client.chat.completions.create(
-        model=DEEPSEEK_MODEL,
+        model=resolved,
         messages=[
             {"role": "system", "content": "你是一位专业的行业研究助手。"},
             {"role": "user", "content": answer_prompt},
