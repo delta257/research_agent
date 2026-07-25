@@ -34,10 +34,17 @@ def build_answer_prompt(question: str, history_summary: str) -> str:
 以下是你通过多轮检索收集的信息：
 {history_summary}
 
-请基于以上信息，撰写一份结构清晰的行业研究报告式回答。包含：
-- 核心观点摘要
-- 关键数据与事实
-- 趋势分析
-- 信息来源说明
+请基于以上信息，输出一份 HTML 格式的行业研究报告（只输出 HTML，不要 markdown，不要 ``` 包裹）。
 
-如果信息不足，明确说明局限性。"""
+要求：
+1. 必须以 <h1>报告标题</h1> 开头，标题简洁准确
+2. 只允许使用这些标签：h1, h2, h3, p, ul, ol, li, table, thead, tbody, tr, th, td, strong, em, a, blockquote, section
+3. 结构示例：
+   <h1>标题</h1>
+   <section><h2>核心观点</h2><p>...</p></section>
+   <section><h2>关键数据与事实</h2><table>...</table></section>
+   <section><h2>趋势分析</h2><p>...</p></section>
+   <section><h2>信息来源与局限性</h2><p>...</p></section>
+4. 链接用 <a href="..."> 标注来源
+5. 即使信息不足也要输出完整 HTML，在「信息来源与局限性」section 中说明
+6. 不要输出 <html>、<head>、<body>、<script>、<style> 标签"""

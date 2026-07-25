@@ -1,7 +1,7 @@
 import json
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -37,13 +37,15 @@ async def chat(req: ChatRequest):
         )
 
         while True:
-            if future.done() and queue.empty():
-                break
             try:
                 event, data = await asyncio.wait_for(queue.get(), timeout=0.5)
                 yield f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
             except asyncio.TimeoutError:
                 if future.done():
+                    await asyncio.sleep(0.1)
+                    while not queue.empty():
+                        event, data = queue.get_nowait()
+                        yield f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
                     break
 
         try:

@@ -1,5 +1,31 @@
 import { ref } from "vue";
 import { sendChat } from "../api/chat.js";
+import { createReportId, parseReportTitle } from "../utils/report.js";
+
+function emptyRound(round, maxRounds) {
+  return {
+    round,
+    maxRounds,
+    action: null,
+    query: "",
+    url: "",
+    reasoning: "",
+    success: null,
+    items: [],
+    error: "",
+    fetchTitle: "",
+    contentLength: 0,
+  };
+}
+
+function emptyReport() {
+  return {
+    id: createReportId(),
+    title: "",
+    html: "",
+    status: "streaming",
+  };
+}
 
 export function useChat() {
   const messages = ref([]);
@@ -7,35 +33,70 @@ export function useChat() {
   const maxRounds = ref(Number(localStorage.getItem("max_rounds") || 5));
 
   function setMaxRounds(n) {
-    maxRounds.value = n;
-    localStorage.setItem("max_rounds", String(n));
+    const clamped = Math.min(10, Math.max(1, n || 5));
+    maxRounds.value = clamped;
+    localStorage.setItem("max_rounds", String(clamped));
   }
 
   async function send(question) {
     if (!question.trim() || loading.value) return;
 
     messages.value.push({ role: "user", content: question });
-    const assistantMsg = { role: "assistant", content: "", steps: [], stepsCollapsed: false };
-    messages.value.push(assistantMsg);
+    messages.value.push({
+      role: "assistant",
+      rounds: [],
+      roundsCollapsed: false,
+      report: emptyReport(),
+    });
+    const assistantIndex = messages.value.length - 1;
     loading.value = true;
 
     try {
       await sendChat(question, maxRounds.value, (event, data) => {
+        const msg = messages.value[assistantIndex];
+
         if (event === "round_start") {
-          assistantMsg.steps.push({ type: "round", ...data });
+          msg.rounds.push(emptyRound(data.round, data.max_rounds));
         } else if (event === "action") {
-          assistantMsg.steps.push({ type: "action", ...data });
+          const current = msg.rounds[msg.rounds.length - 1];
+          if (!current) return;
+          current.action = data.action;
+          current.query = data.query || "";
+          current.url = data.url || "";
+          current.reasoning = data.reasoning || "";
         } else if (event === "tool_result") {
-          assistantMsg.steps.push({ type: "result", ...data });
+          const current = msg.rounds[msg.rounds.length - 1];
+          if (!current) return;
+          current.success = data.success;
+          if (data.action === "search") {
+            current.items = data.items || [];
+            current.error = data.error || "";
+          } else if (data.action === "fetch") {
+            current.url = data.url || current.url;
+            current.fetchTitle = data.title || "";
+            current.contentLength = data.contentLength || 0;
+            current.error = data.error || "";
+          }
         } else if (event === "answer") {
-          assistantMsg.content += data.content;
+          msg.report.html += data.content;
         } else if (event === "error") {
-          assistantMsg.content = `错误: ${data.message}`;
+          msg.report.status = "error";
+          msg.report.html = `<section><p>错误: ${data.message}</p></section>`;
+          msg.report.title = "生成失败";
         }
       });
-      assistantMsg.stepsCollapsed = true;
+
+      const msg = messages.value[assistantIndex];
+      msg.roundsCollapsed = true;
+      if (msg.report.status !== "error") {
+        msg.report.title = parseReportTitle(msg.report.html);
+        msg.report.status = "ready";
+      }
     } catch (e) {
-      assistantMsg.content = `请求失败: ${e.message}`;
+      const msg = messages.value[assistantIndex];
+      msg.report.status = "error";
+      msg.report.title = "请求失败";
+      msg.report.html = `<section><p>请求失败: ${e.message}</p></section>`;
     } finally {
       loading.value = false;
     }

@@ -1,3 +1,145 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #333; }
-#app { max-width: 800px; margin: 0 auto; padding: 20px; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #f7f5f0;
+  --bg-card: #ffffff;
+  --bg-user: #e8eef4;
+  --bg-muted: #f0ebe3;
+  --border: #d4cfc4;
+  --border-light: #e8e3db;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5c5c5c;
+  --text-muted: #8a8580;
+  --accent: #b8860b;
+  --accent-hover: #9a7209;
+  --accent-search: #2c5282;
+  --accent-fetch: #276749;
+  --accent-finish: #b8860b;
+  --accent-error: #c53030;
+  --font-serif: "Noto Serif SC", "Songti SC", serif;
+  --font-sans: "Source Sans 3", "PingFang SC", sans-serif;
+  --shadow-sm: 0 1px 3px rgba(26, 26, 26, 0.06);
+  --shadow-md: 0 4px 16px rgba(26, 26, 26, 0.08);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --app-header-height: 72px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(184, 134, 11, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(44, 82, 130, 0.04) 0%, transparent 50%);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Report HTML typography (global for v-html content) */
+.report-html h1 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--border);
+}
+
+.report-html h2 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 28px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.report-html h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 20px 0 8px;
+  color: var(--text-secondary);
+}
+
+.report-html p {
+  margin-bottom: 12px;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.report-html ul,
+.report-html ol {
+  margin: 0 0 16px 1.25rem;
+  line-height: 1.7;
+}
+
+.report-html li {
+  margin-bottom: 6px;
+}
+
+.report-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 0.9rem;
+}
+
+.report-html th,
+.report-html td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.report-html th {
+  background: var(--bg-muted);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.report-html blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-search);
+  background: rgba(44, 82, 130, 0.05);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.report-html section {
+  margin-bottom: 8px;
+}
+
+.report-html a {
+  color: var(--accent-search);
+  word-break: break-all;
+}
+
+.report-html strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent-search);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

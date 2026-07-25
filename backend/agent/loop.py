@@ -25,7 +25,7 @@ def _execute_tool(decision: RoundDecision) -> tuple[str, str, bool]:
     if decision.action == "search":
         resp = search(decision.query)
         if resp.error:
-            return decision.query, f"搜索失败: {resp.error}", False
+            return decision.query, resp.error, False
         output = json.dumps(
             [{"title": r.title, "snippet": r.snippet, "link": r.link} for r in resp.results],
             ensure_ascii=False,
@@ -35,11 +35,36 @@ def _execute_tool(decision: RoundDecision) -> tuple[str, str, bool]:
     if decision.action == "fetch":
         result = fetch(decision.url)
         if result.error:
-            return decision.url, f"抓取失败: {result.error}", False
+            return decision.url, result.error, False
         output = json.dumps({"title": result.title, "content": result.content}, ensure_ascii=False)
         return decision.url, output, True
 
     return "", "", True
+
+
+def _build_tool_result_event(
+    action: str, tool_input: str, tool_output: str, success: bool
+) -> dict:
+    if action == "search":
+        if not success:
+            return {"action": "search", "success": False, "error": tool_output}
+        return {
+            "action": "search",
+            "success": True,
+            "items": json.loads(tool_output),
+        }
+    if action == "fetch":
+        if not success:
+            return {"action": "fetch", "success": False, "url": tool_input, "error": tool_output}
+        data = json.loads(tool_output)
+        return {
+            "action": "fetch",
+            "success": True,
+            "url": tool_input,
+            "title": data.get("title", ""),
+            "contentLength": len(data.get("content", "")),
+        }
+    return {"action": action, "success": success}
 
 
 def run_agent_loop(
@@ -48,6 +73,11 @@ def run_agent_loop(
     on_event: EventCallback | None = None,
 ) -> str:
     """同步版 Agent 循环，返回最终回答文本。on_event 用于 SSE 推送。"""
+    if not DEEPSEEK_API_KEY or DEEPSEEK_API_KEY == "your_key_here":
+        raise ValueError(
+            "未配置 DEEPSEEK_API_KEY。请在项目根目录创建 .env 文件并填入密钥（参考 .env.example）"
+        )
+
     client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_BASE_URL)
     state = AgentState(user_question=question, max_rounds=max_rounds)
 
@@ -85,11 +115,11 @@ def run_agent_loop(
             break
 
         tool_input, tool_output, success = _execute_tool(decision)
-        preview = tool_output[:200] + "..." if len(tool_output) > 200 else tool_output
-        emit("tool_result", {"action": decision.action, "preview": preview})
+        emit("tool_result", _build_tool_result_event(decision.action, tool_input, tool_output, success))
 
+        history_output = tool_output if success else f"失败: {tool_output}"
         state.history.append(HistoryEntry(
-            round=round_num, action=decision.action, input=tool_input, output=tool_output
+            round=round_num, action=decision.action, input=tool_input, output=history_output
         ))
 
         if success:

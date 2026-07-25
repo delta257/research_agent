@@ -1,7 +1,11 @@
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 
-load_dotenv()
+# 始终从仓库根目录加载 .env（无论从 backend/ 还是别处启动）
+_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(_ROOT / ".env")
 
 DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 SERPER_API_KEY = os.environ.get("SERPER_API_KEY", "")
