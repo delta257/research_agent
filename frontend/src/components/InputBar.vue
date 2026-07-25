@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 
 const props = defineProps({
   loading: Boolean,
+  loadingModels: Boolean,
   providers: { type: Array, default: () => [] },
   selected: { type: Object, required: true },
   fallbackNotice: { type: String, default: "" },
@@ -35,13 +36,13 @@ function submit() {
         v-model="input"
         type="text"
         placeholder="输入行研问题，例如：2025 年中国 AI 应用市场份额…"
-        :disabled="loading"
+        :disabled="loading || loadingModels"
         @keyup.enter="submit"
       />
       <select
         class="model-select"
         v-model="selectedValue"
-        :disabled="loading"
+        :disabled="loading || loadingModels"
         aria-label="选择模型"
       >
         <optgroup

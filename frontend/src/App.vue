@@ -11,6 +11,7 @@ const {
   providers,
   selected,
   fallbackNotice,
+  loadingModels,
   loadModels,
   selectModel,
 } = useModelPreference();
@@ -95,6 +96,7 @@ function closeReport() {
 
       <InputBar
         :loading="loading"
+        :loading-models="loadingModels"
         :providers="providers"
         :selected="selected"
         :fallback-notice="fallbackNotice"

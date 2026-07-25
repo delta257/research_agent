@@ -35,8 +35,9 @@ def test_loop_uses_resolved_ollama_model():
     calls = fake_client.chat.completions.create.call_args_list
     assert calls[0].kwargs["model"] == "qwen3:14b"
     assert calls[1].kwargs["model"] == "qwen3:14b"
-    # ollama 不应带 thinking
+    # ollama 不应带 thinking 或 response_format
     assert "extra_body" not in calls[0].kwargs or calls[0].kwargs.get("extra_body") is None
+    assert "response_format" not in calls[0].kwargs or calls[0].kwargs.get("response_format") is None
 
 
 def test_loop_deepseek_keeps_thinking():
@@ -51,3 +52,4 @@ def test_loop_deepseek_keeps_thinking():
                 run_agent_loop("q", 1, provider="deepseek", model=None)
     decision_kwargs = fake_client.chat.completions.create.call_args_list[0].kwargs
     assert decision_kwargs.get("extra_body") == {"thinking": {"type": "enabled"}}
+    assert decision_kwargs.get("response_format") == {"type": "json_object"}

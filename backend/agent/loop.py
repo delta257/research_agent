@@ -103,9 +103,9 @@ def run_agent_loop(
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user_prompt},
             ],
-            "response_format": {"type": "json_object"},
         }
         if provider == "deepseek":
+            create_kwargs["response_format"] = {"type": "json_object"}
             create_kwargs["extra_body"] = {"thinking": {"type": "enabled"}}
         response = client.chat.completions.create(**create_kwargs)
         raw = response.choices[0].message.content or ""
