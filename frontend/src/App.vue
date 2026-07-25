@@ -1,11 +1,31 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
 import ChatPanel from "./components/ChatPanel.vue";
 import InputBar from "./components/InputBar.vue";
 import ReportPanel from "./components/ReportPanel.vue";
 import { useChat } from "./composables/useChat.js";
+import { useModelPreference } from "./composables/useModelPreference.js";
 
 const { messages, loading, maxRounds, setMaxRounds, send } = useChat();
+const {
+  providers,
+  selected,
+  fallbackNotice,
+  loadModels,
+  selectModel,
+} = useModelPreference();
+
+onMounted(() => {
+  loadModels();
+});
+
+function onSend(question) {
+  send(question, {
+    provider: selected.value.provider,
+    model: selected.value.model,
+  });
+}
+
 const showSettings = ref(false);
 const layoutMode = ref("single");
 const activeReportId = ref(null);
@@ -73,7 +93,14 @@ function closeReport() {
         />
       </div>
 
-      <InputBar :loading="loading" @send="send" />
+      <InputBar
+        :loading="loading"
+        :providers="providers"
+        :selected="selected"
+        :fallback-notice="fallbackNotice"
+        @send="onSend"
+        @select-model="selectModel"
+      />
     </div>
 
     <Transition name="panel-slide">
