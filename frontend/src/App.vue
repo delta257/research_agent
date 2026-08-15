@@ -55,8 +55,8 @@ function closeReport() {
       <div class="column-top">
         <header class="app-header">
           <div class="brand">
-            <h1>行研智能体</h1>
             <span class="subtitle">Research Agent</span>
+            <h1>研究助理</h1>
           </div>
           <button
             type="button"
