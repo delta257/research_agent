@@ -74,8 +74,8 @@
 
 ## 环境要求
 
-- Python **3.11+**
-- Node.js **18+**
+- **本地开发**：Python **3.11+**、Node.js **18+**
+- **Docker 部署**：已安装并运行 [Docker Desktop](https://www.docker.com/products/docker-desktop/)（或兼容的 Docker Engine + Compose）
 - （可选）本机已安装并运行 [Ollama](https://ollama.com/)，用于本地模型
 
 ---
@@ -93,15 +93,52 @@ cp .env.example .env
 | `DEEPSEEK_API_KEY` | DeepSeek API 密钥（使用云端模型时必需） |
 | `SERPER_API_KEY` | Serper 搜索 API 密钥 |
 | `MAX_ROUNDS_DEFAULT` | 默认最大检索轮次，默认 `5` |
-| `OLLAMA_BASE_URL` | Ollama 服务地址，默认 `http://localhost:11434`（不含 `/v1`） |
+| `OLLAMA_BASE_URL` | Ollama 服务地址（不含 `/v1`）。本地开发默认 `http://localhost:11434`；**Docker 部署且 Ollama 在宿主机**时用 `http://host.docker.internal:11434` |
 
-后端会从**仓库根目录**的 `.env` 加载配置（无论从 `backend/` 还是别处启动）。
+本地开发时，后端会从**仓库根目录**的 `.env` 加载配置。Docker 部署时通过 Compose 的 `env_file` 注入环境变量（`.env` 不会打进镜像）。
+
+前端偏好（最大检索轮次、模型选型）存在浏览器 `localStorage`，**不使用数据库**。
 
 ---
 
 ## 启动
 
-### 后端
+### 方式一：Docker Compose（推荐部署）
+
+架构：浏览器 → 前端 nginx（`:8080`）→ 反代 `/api` → 后端容器；宿主机 Ollama 经 `host.docker.internal` 供后端访问。
+
+```bash
+# 先配置根目录 .env（见上文），宿主机 Ollama 建议：
+# OLLAMA_BASE_URL=http://host.docker.internal:11434
+
+docker compose up -d --build
+```
+
+- 访问地址：[http://localhost:8080](http://localhost:8080)
+- 健康检查：`GET http://localhost:8080/api/health`
+- 模型列表：`GET http://localhost:8080/api/models`
+- Compose 项目名固定为 `research-agent`（避免中文目录名导致项目名为空）
+
+常用命令：
+
+```bash
+docker compose ps          # 查看状态
+docker compose logs -f     # 跟踪日志
+docker compose down        # 停止并移除容器
+```
+
+**局域网访问**：端口映射为 `8080:80`（绑定 `0.0.0.0`），同一网段设备可用 `http://<宿主机局域网IP>:8080` 打开。若不通，检查本机防火墙是否放行 TCP 8080。
+
+**说明：**
+
+- 前端镜像多阶段构建：Node 编译静态资源 → nginx 托管，并对 `/api` 反向代理到 `backend:8000`
+- nginx 关闭 `proxy_buffering`、拉长 `proxy_read_timeout`，以支持 SSE 长连接
+- 后端不对外映射端口，仅在 Compose 网络内被前端访问
+- `extra_hosts: host.docker.internal:host-gateway` 保证 Linux / Windows / macOS 均可解析宿主机
+
+### 方式二：本地开发
+
+#### 后端
 
 ```bash
 cd backend
@@ -121,7 +158,7 @@ uvicorn main:app --reload --port 8000
 - 健康检查：`GET /api/health`
 - 模型列表：`GET /api/models`
 
-### 前端
+#### 前端
 
 ```bash
 cd frontend
@@ -135,7 +172,7 @@ npm run dev
 
 1. 启动 Ollama（如 `ollama serve`）
 2. 拉取并确认本地有模型，例如：`ollama pull qwen3:14b`
-3. 确认 `.env` 中 `OLLAMA_BASE_URL` 正确
+3. 确认 `.env` 中 `OLLAMA_BASE_URL` 正确（本地开发用 `localhost`，Docker 用 `host.docker.internal`）
 4. 刷新前端，在输入栏下拉中选择 Ollama 模型后发送
 
 ---
@@ -162,13 +199,18 @@ npm run dev
 │   ├── llm/            # DeepSeek / Ollama Provider 与模型目录
 │   ├── tools/          # Serper 搜索、URL 抓取
 │   ├── tests/          # pytest
+│   ├── Dockerfile
 │   ├── config.py
 │   └── main.py
 ├── frontend/
-│   └── src/            # Vue3 界面、SSE 客户端、报告渲染
+│   ├── src/            # Vue3 界面、SSE 客户端、报告渲染
+│   ├── Dockerfile
+│   └── nginx.conf      # 静态托管 + /api 反代（含 SSE）
 ├── docs/
 │   ├── git-exercises.md
 │   └── superpowers/    # 设计规格与实现计划
+├── docker-compose.yml
+├── .dockerignore
 ├── .env.example
 └── README.md
 ```
