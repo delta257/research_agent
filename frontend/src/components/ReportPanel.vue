@@ -16,7 +16,6 @@ const safeHtml = computed(() =>
   <aside v-if="report" class="report-panel">
     <header class="panel-header">
       <div class="panel-title-wrap">
-        <span class="panel-label">研究报告</span>
         <h2 class="panel-title">{{ report.title }}</h2>
       </div>
       <button type="button" class="close-btn" aria-label="关闭报告" @click="$emit('close')">
@@ -32,7 +31,7 @@ const safeHtml = computed(() =>
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding-top: 24px;
+  padding-top: var(--app-header-offset-top);
   box-sizing: border-box;
   background: var(--bg-card);
   border-left: 1px solid var(--border);
@@ -57,20 +56,9 @@ const safeHtml = computed(() =>
   max-width: 100%;
 }
 
-.panel-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 4px;
-  line-height: 1.2;
-}
-
 .panel-title {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: var(--app-header-title-size);
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.25;

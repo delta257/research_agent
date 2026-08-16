@@ -55,7 +55,6 @@ function closeReport() {
       <div class="column-top">
         <header class="app-header">
           <div class="brand">
-            <span class="subtitle">Research Agent</span>
             <h1>研究助理</h1>
           </div>
           <button
@@ -150,7 +149,7 @@ function closeReport() {
 
 .column-top {
   flex-shrink: 0;
-  padding-top: 24px;
+  padding-top: var(--app-header-offset-top);
   background: var(--bg-page);
   z-index: 2;
 }
@@ -165,37 +164,39 @@ function closeReport() {
 }
 
 .app-header {
+  position: relative;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  height: var(--app-header-height);
   min-height: var(--app-header-height);
-  padding-bottom: 16px;
+  padding: 0 56px;
   margin-bottom: 0;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.brand {
+  text-align: center;
+  max-width: 100%;
 }
 
 .brand h1 {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: var(--app-header-title-size);
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-
-.subtitle {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-top: 4px;
+  line-height: 1.25;
+  margin: 0;
 }
 
 .settings-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
