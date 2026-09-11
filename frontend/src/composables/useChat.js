@@ -107,5 +107,13 @@ export function useChat() {
     }
   }
 
-  return { messages, loading, maxRounds, setMaxRounds, send };
+  function reset() {
+    messages.value = [];
+  }
+
+  function loadMessages(next) {
+    messages.value = next;
+  }
+
+  return { messages, loading, maxRounds, setMaxRounds, send, reset, loadMessages };
 }
