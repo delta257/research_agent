@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:sessions": "node --test src/composables/sessionUtils.test.js"
   },
   "dependencies": {
     "dompurify": "^3.4.11",
