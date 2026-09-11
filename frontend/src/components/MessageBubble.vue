@@ -31,14 +31,14 @@ defineEmits(["toggleRounds", "openReport"]);
           :active="message.report.id === activeReportId"
           @open="$emit('openReport', $event)"
         />
-        <p v-else-if="message.report?.status === 'streaming'" class="typing">
-          正在撰写报告…
-        </p>
         <p v-else-if="message.report?.status === 'error'" class="error-text">
           报告生成失败，请重试
         </p>
         <p v-else-if="!message.rounds?.length" class="typing">
           正在检索与分析…
+        </p>
+        <p v-else-if="message.report?.status === 'streaming'" class="typing">
+          正在撰写报告…
         </p>
       </template>
       <div v-else>{{ message.content }}</div>

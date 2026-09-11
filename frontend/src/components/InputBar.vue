@@ -23,7 +23,8 @@ const selectedValue = computed({
   },
 });
 
-function submit() {
+function submit(event) {
+  if (event?.isComposing || event?.keyCode === 229) return;
   if (!input.value.trim() || props.loading) return;
   emit("send", input.value);
   input.value = "";
