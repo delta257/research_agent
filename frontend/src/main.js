@@ -1,5 +1,8 @@
-import { createApp } from 'vue'
-import './style.css'
-import App from './App.vue'
+import { createApp } from "vue";
+import "./styles/index.css";
+import App from "./App.vue";
+import AppIcon from "./components/AppIcon.vue";
 
-createApp(App).mount('#app')
+const app = createApp(App);
+app.component("AppIcon", AppIcon);
+app.mount("#app");

@@ -1,0 +1,115 @@
+:root {
+  /* 侧栏导航 */
+  --nav-navy: #0a1628;
+  --nav-navy-light: #111f35;
+  --nav-amber: #c17f3a;
+  --nav-amber-soft: rgba(193, 127, 58, 0.15);
+  --nav-text: rgba(255, 255, 255, 0.55);
+  --nav-text-hover: rgba(255, 255, 255, 0.9);
+  --nav-border: rgba(255, 255, 255, 0.07);
+
+  /* 页面 / 组件 */
+  --trip-navy: #0a1628;
+  --trip-navy-mid: #152238;
+  --trip-amber: #c17f3a;
+  --trip-amber-hover: #a86a2e;
+  --trip-amber-soft: #f5ebe0;
+  --trip-surface: #f4f6f9;
+  --trip-card: #ffffff;
+  --trip-border: #dde3ec;
+  --trip-muted: #64748b;
+  --trip-risk-high: #dc2626;
+  --trip-risk-mid: #d97706;
+  --trip-risk-low: #059669;
+  --trip-risk-low-hover: #047857;
+  --trip-risk-high-dark: #991b1b;
+
+  /* 字体 */
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* 文本 */
+  --text-on-dark: #ffffff;
+  --text-inverse: #ffffff;
+
+  /* 圆角 / 阴影 — 全局统一 10px */
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px rgba(10, 22, 40, 0.04);
+  --shadow-md: 0 2px 8px rgba(10, 22, 40, 0.06);
+  --shadow-lg: 0 20px 50px rgba(10, 22, 40, 0.2);
+
+  /* 动效 */
+  --motion-fast: 0.15s ease;
+  --motion-base: 0.2s ease;
+  --motion-page: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: 0 0 0 3px rgba(193, 127, 58, 0.12);
+
+  /* 风险背景 / 边框 */
+  --risk-high-bg: #fef2f2;
+  --risk-high-border: #fecaca;
+  --risk-high-bg-hover: #fee2e2;
+  --risk-mid-bg: #fffbeb;
+  --risk-mid-border: #fde68a;
+  --risk-low-bg: #ecfdf5;
+  --risk-low-border: #a7f3d0;
+  --risk-low-bg-gradient-start: #ecfdf5;
+  --risk-low-bg-gradient-end: #f0fdf4;
+  --risk-high-bg-gradient-start: #fef2f2;
+  --risk-high-bg-gradient-end: #fff5f5;
+
+  /* 中性 / 控件 */
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-700: #334155;
+  --scrollbar-track: #f1f1f1;
+  --toggle-track: #cbd5e1;
+  --overlay-backdrop: rgba(0, 0, 0, 0.4);
+  --surface-hover: rgba(193, 127, 58, 0.04);
+  --surface-subtle: rgba(10, 22, 40, 0.03);
+  --surface-muted: rgba(10, 22, 40, 0.06);
+  --cond-disabled-border: #cbd5e1;
+  --cond-custom-accent: #fb923c;
+
+  /* 地图 / HUD */
+  --map-overlay-bg: rgba(15, 23, 42, 0.85);
+  --map-overlay-text: #e2e8f0;
+  --map-overlay-border: rgba(255, 255, 255, 0.15);
+  --map-overlay-btn-bg: rgba(255, 255, 255, 0.08);
+  --map-overlay-btn-hover: rgba(255, 255, 255, 0.16);
+  --map-event-visa: #8b5cf6;
+  --map-event-conflict: #b91c1c;
+  --map-event-social: #ef4444;
+  --map-event-venue: #f97316;
+  --map-event-natural: #f59e0b;
+  --map-event-health: #3b82f6;
+  --map-event-traffic: #06b6d4;
+  --map-event-utility: #6366f1;
+  --map-event-infosec: #ec4899;
+  --map-event-folk: #a855f7;
+  --map-event-public: #14b8a6;
+
+  /* 布局 */
+  --sidebar-width: 14rem;
+  --sidebar-collapsed-width: 3.75rem;
+  --sidebar-nav-row-height: calc(0.625rem * 2 + 1.0625rem * 1.25);
+  --shell-title-bar-padding-top: 1.125rem;
+  --shell-title-bar-padding-bottom: 0.625rem;
+  --shell-title-bar-padding-x: 1rem;
+  --shell-title-mark-size: 2.5rem;
+  --shell-title-mark-font-size: 1.125rem;
+  --shell-title-inner-min-height: calc(0.625rem + 0.375rem + 1.375rem * 1.15);
+  --shell-title-bar-min-height: calc(
+    var(--shell-title-bar-padding-top) + var(--shell-title-inner-min-height) + var(--shell-title-bar-padding-bottom)
+  );
+  --bp-sm: 768px;
+  --bp-md: 1024px;
+  --bp-lg: 1280px;
+
+  /* 简报纸面背景 */
+  --surface-grid-color: rgba(10, 22, 40, 0.025);
+  --surface-amber-glow: rgba(193, 127, 58, 0.07);
+  --surface-navy-glow: rgba(10, 22, 40, 0.04);
+}

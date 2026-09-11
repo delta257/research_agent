@@ -1,0 +1,31 @@
+.page-search {
+  position: relative;
+  margin-bottom: 0;
+}
+.page-search input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--trip-navy);
+  background: var(--trip-card);
+  box-sizing: border-box;
+}
+.page-search input:focus {
+  outline: none;
+  border-color: var(--trip-amber);
+  box-shadow: 0 0 0 3px rgba(193, 127, 58, 0.12);
+}
+.page-search svg {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--trip-muted);
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0.6;
+  pointer-events: none;
+}

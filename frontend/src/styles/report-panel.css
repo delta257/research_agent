@@ -1,0 +1,34 @@
+.reports-bar {
+  display: flex;
+  align-items: center;
+  min-height: var(--reports-bar-height, 3.125rem);
+  padding: 0 1rem;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background: var(--trip-card);
+  border-bottom: 1px solid var(--trip-border);
+}
+.report-document-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 1.5rem 1rem 2rem;
+  background: var(--trip-surface);
+}
+.report-document-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 3rem 3rem;
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgba(10, 22, 40, 0.08),
+    0 8px 24px rgba(10, 22, 40, 0.06);
+  border: 1px solid rgba(10, 22, 40, 0.06);
+  border-radius: 2px;
+  color: var(--trip-navy);
+}
+.chat-report-panel__reader {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}

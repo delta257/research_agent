@@ -1,0 +1,86 @@
+/* Report HTML typography (global for v-html content) */
+.report-html h1 {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--trip-navy);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--trip-border);
+}
+
+.report-html h2 {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--trip-navy);
+  margin: 28px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--trip-amber);
+}
+
+.report-html h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 20px 0 8px;
+  color: var(--trip-muted);
+}
+
+.report-html p {
+  margin-bottom: 12px;
+  line-height: 1.75;
+  color: var(--trip-navy);
+}
+
+.report-html ul,
+.report-html ol {
+  margin: 0 0 16px 1.25rem;
+  line-height: 1.7;
+}
+
+.report-html li {
+  margin-bottom: 6px;
+}
+
+.report-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 0.9rem;
+}
+
+.report-html th,
+.report-html td {
+  border: 1px solid var(--trip-border);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.report-html th {
+  background: var(--trip-surface);
+  font-weight: 600;
+  color: var(--trip-muted);
+}
+
+.report-html blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--trip-navy);
+  background: rgba(44, 82, 130, 0.05);
+  font-style: italic;
+  color: var(--trip-muted);
+}
+
+.report-html section {
+  margin-bottom: 8px;
+}
+
+.report-html a {
+  color: var(--trip-navy);
+  word-break: break-all;
+}
+
+.report-html strong {
+  font-weight: 600;
+  color: var(--trip-navy);
+}
