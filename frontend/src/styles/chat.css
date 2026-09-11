@@ -428,3 +428,38 @@
     flex: 1;
     min-height: 0;
 }
+
+.chat-composer {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.chat-composer .model-notice,
+.chat-composer .rounds-pop {
+  flex: 1 0 100%;
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--trip-muted);
+}
+.chat-composer .rounds-pop {
+  background: var(--trip-card);
+  border: 1px solid var(--trip-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+}
+.chat-composer .rounds-pop input {
+  width: 4.5rem;
+  margin-left: 0.5rem;
+}
+.model-select {
+  max-width: 11rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--trip-border);
+  border-radius: var(--radius-md);
+  background: var(--trip-card);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  color: var(--trip-navy);
+}
+.composer-icon-btn {
+  padding: 0.65rem 0.75rem;
+}

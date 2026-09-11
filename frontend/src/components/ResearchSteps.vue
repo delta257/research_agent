@@ -82,9 +82,9 @@ function actionLabel(action) {
 <style scoped>
 .timeline {
   margin-bottom: 16px;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--bg-muted);
+  border: 1px solid var(--trip-border);
+  border-radius: var(--radius-md);
+  background: var(--trip-surface);
   overflow: hidden;
 }
 
@@ -97,10 +97,10 @@ function actionLabel(action) {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--trip-navy-mid);
   text-align: left;
 }
 
@@ -109,7 +109,7 @@ function actionLabel(action) {
 }
 
 .toggle-icon {
-  color: var(--accent);
+  color: var(--trip-amber);
   font-size: 0.75rem;
 }
 
@@ -117,18 +117,18 @@ function actionLabel(action) {
   margin-left: auto;
   font-weight: 500;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--trip-muted);
 }
 
 .timeline-body {
   padding: 0 14px 14px;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--trip-border);
 }
 
 .round-card {
   position: relative;
   padding: 12px 0 12px 16px;
-  border-left: 2px solid var(--border);
+  border-left: 2px solid var(--trip-border);
   margin-left: 6px;
   margin-top: 12px;
 }
@@ -148,7 +148,7 @@ function actionLabel(action) {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--text-muted);
+  color: var(--trip-muted);
   text-transform: uppercase;
 }
 
@@ -162,17 +162,17 @@ function actionLabel(action) {
 
 .action-tag.search {
   background: rgba(44, 82, 130, 0.12);
-  color: var(--accent-search);
+  color: var(--trip-navy);
 }
 
 .action-tag.fetch {
   background: rgba(39, 103, 73, 0.12);
-  color: var(--accent-fetch);
+  color: var(--trip-risk-low);
 }
 
 .action-tag.finish {
   background: rgba(184, 134, 11, 0.15);
-  color: var(--accent-finish);
+  color: var(--trip-amber);
 }
 
 .query-line {
@@ -184,14 +184,14 @@ function actionLabel(action) {
   display: inline-block;
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--trip-muted);
   margin-right: 8px;
   letter-spacing: 0.06em;
 }
 
 .reasoning {
   font-size: 0.82rem;
-  color: var(--text-secondary);
+  color: var(--trip-navy-mid);
   font-style: italic;
   margin-bottom: 8px;
   line-height: 1.5;
@@ -204,7 +204,7 @@ function actionLabel(action) {
 
 .result-list li {
   padding: 8px 0;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--trip-border);
 }
 
 .result-list li:last-child {
@@ -221,7 +221,7 @@ function actionLabel(action) {
 .snippet {
   display: block;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--trip-muted);
   margin-top: 4px;
   line-height: 1.45;
   display: -webkit-box;
@@ -244,23 +244,23 @@ function actionLabel(action) {
 .fetch-title {
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--accent-fetch);
+  color: var(--trip-risk-low);
 }
 
 .fetch-meta {
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--trip-muted);
 }
 
 .error-msg {
   font-size: 0.85rem;
-  color: var(--accent-error);
+  color: var(--trip-risk-high);
   margin-top: 6px;
 }
 
 .muted {
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--trip-muted);
 }
 
 .finish-block {
@@ -269,7 +269,7 @@ function actionLabel(action) {
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  color: var(--accent-finish);
+  color: var(--trip-amber);
   font-weight: 500;
 }
 
