@@ -1,11 +1,13 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
+import AppSidebar from "./components/AppSidebar.vue";
 import ChatPanel from "./components/ChatPanel.vue";
 import InputBar from "./components/InputBar.vue";
 import ReportPanel from "./components/ReportPanel.vue";
 import { useChat } from "./composables/useChat.js";
 import { useModelPreference } from "./composables/useModelPreference.js";
 
+const navCollapsed = ref(false);
 const { messages, loading, maxRounds, setMaxRounds, send } = useChat();
 const {
   providers,
@@ -50,82 +52,90 @@ function closeReport() {
 </script>
 
 <template>
-  <div class="app-shell" :class="{ split: layoutMode === 'split' }">
-    <div class="main-column">
-      <div class="column-top">
-        <header class="app-header">
-          <div class="brand">
-            <h1>研究助理</h1>
-          </div>
-          <button
-            type="button"
-            class="settings-btn"
-            :class="{ active: showSettings }"
-            aria-label="设置"
-            @click="showSettings = !showSettings"
-          >
-            ⚙
-          </button>
-        </header>
+  <div class="app-shell">
+    <AppSidebar :collapsed="navCollapsed" @toggle="navCollapsed = !navCollapsed" />
+    <main class="app-main">
+      <div class="app-content">
+        <div class="legacy-chat" :class="{ split: layoutMode === 'split' }">
+          <div class="main-column">
+            <div class="column-top">
+              <header class="app-header">
+                <div class="brand">
+                  <h1>研究助理</h1>
+                </div>
+                <button
+                  type="button"
+                  class="settings-btn"
+                  :class="{ active: showSettings }"
+                  aria-label="设置"
+                  @click="showSettings = !showSettings"
+                >
+                  ⚙
+                </button>
+              </header>
 
-        <Transition name="slide">
-          <div v-if="showSettings" class="settings-panel">
-            <label class="settings-label">
-              <span>最大检索轮次</span>
-              <input
-                type="number"
-                min="1"
-                max="10"
-                :value="maxRounds"
-                @change="setMaxRounds(Number($event.target.value))"
+              <Transition name="slide">
+                <div v-if="showSettings" class="settings-panel">
+                  <label class="settings-label">
+                    <span>最大检索轮次</span>
+                    <input
+                      type="number"
+                      min="1"
+                      max="10"
+                      :value="maxRounds"
+                      @change="setMaxRounds(Number($event.target.value))"
+                    />
+                  </label>
+                  <p class="settings-hint">范围 1–10，默认 5 轮</p>
+                </div>
+              </Transition>
+            </div>
+
+            <div class="chat-scroll">
+              <ChatPanel
+                :messages="messages"
+                :active-report-id="activeReportId"
+                @open-report="openReport"
               />
-            </label>
-            <p class="settings-hint">范围 1–10，默认 5 轮</p>
+            </div>
+
+            <InputBar
+              :loading="loading"
+              :loading-models="loadingModels"
+              :providers="providers"
+              :selected="selected"
+              :fallback-notice="fallbackNotice"
+              @send="onSend"
+              @select-model="selectModel"
+            />
           </div>
-        </Transition>
+
+          <Transition name="panel-slide">
+            <ReportPanel
+              v-if="layoutMode === 'split' && activeReport"
+              :report="activeReport"
+              @close="closeReport"
+            />
+          </Transition>
+        </div>
       </div>
-
-      <div class="chat-scroll">
-        <ChatPanel
-          :messages="messages"
-          :active-report-id="activeReportId"
-          @open-report="openReport"
-        />
-      </div>
-
-      <InputBar
-        :loading="loading"
-        :loading-models="loadingModels"
-        :providers="providers"
-        :selected="selected"
-        :fallback-notice="fallbackNotice"
-        @send="onSend"
-        @select-model="selectModel"
-      />
-    </div>
-
-    <Transition name="panel-slide">
-      <ReportPanel
-        v-if="layoutMode === 'split' && activeReport"
-        :report="activeReport"
-        @close="closeReport"
-      />
-    </Transition>
+    </main>
   </div>
 </template>
 
 <style scoped>
-.app-shell {
-  display: flex;
+.legacy-chat {
   flex: 1;
-  min-height: 100vh;
+  min-height: 0;
+  display: flex;
+  height: 100%;
   width: 100%;
   max-width: 820px;
   margin: 0 auto;
   transition: max-width 0.3s ease;
 }
 
-.app-shell.split {
+.legacy-chat.split {
   max-width: 100%;
   gap: 0;
 }
@@ -141,7 +151,7 @@ function closeReport() {
   transition: flex 0.3s ease;
 }
 
-.app-shell.split .main-column {
+.legacy-chat.split .main-column {
   flex: 0 0 42%;
   max-width: 42%;
   border-right: 1px solid var(--border-light);
@@ -274,7 +284,7 @@ function closeReport() {
   opacity: 0;
 }
 
-.app-shell.split :deep(.report-panel) {
+.legacy-chat.split :deep(.report-panel) {
   flex: 1;
   min-width: 0;
   height: 100vh;
